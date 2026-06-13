@@ -1,0 +1,81 @@
+1777112408.033896	[OTA] Client connected, waiting for image size...
+1777112408.036252	[TIMING] connect_tick=91913
+1777112408.041048	[OTA] Expecting 131072 bytes, receiving firmware...
+1777112408.446853	[OTA] Progress: 131072 / 131072 bytes (100%)
+1777112408.450617	[OTA] Transfer complete. Verifying image...
+1777112408.453880	[TIMING] transfer_done_tick=92331
+1777112408.456208	[CRYPTO] Image version: 1.2.0
+1777112408.459213	[TIMING] sha256_start_tick=92337
+1777112408.463198	[TIMING] sha256_done_tick=92341
+1777112408.465335	[CRYPTO] SHA-256 hash OK
+1777112408.468161	[TIMING] ecdsa_start_tick=92346
+1777112408.530056	[TIMING] ecdsa_done_tick=92408
+1777112408.533436	[CRYPTO] ECDSA-P256 signature VALID
+1777112408.536312	[TIMING] verify_done_tick=92414
+1777112408.541154	[OTA] Image v1.2.0 VERIFIED - signature check PASSED
+1777112408.544196	[OTA] XSPI state=0x2 err=0x0
+1777112408.549122	[OTA] JEDEC: r1=0 r2=0 ID=C2 81 39 inst=0x5200a000 state=0x2
+1777112408.553854	[OTA] Erasing secondary slot (0x20000, 32 sectors)...
+1777112408.557155	[TIMING] sec_erase_start_tick=92434
+1777112409.304183	[OTA] All 32 sectors erased
+1777112409.307690	[TIMING] sec_flash_erase_done_tick=93186
+1777112409.311187	[OTA] Writing 131072 bytes to flash...
+1777112409.328991	[OTA] Flash: 16384 / 131072 bytes
+1777112409.347014	[OTA] Flash: 32768 / 131072 bytes
+1777112409.364786	[OTA] Flash: 49152 / 131072 bytes
+1777112409.382283	[OTA] Flash: 65536 / 131072 bytes
+1777112409.400606	[OTA] Flash: 81920 / 131072 bytes
+1777112409.418143	[OTA] Flash: 98304 / 131072 bytes
+1777112409.431937	[OTA] Flash: 114688 / 131072 bytes
+1777112409.441066	[OTA] Flash: 131072 / 131072 bytes
+1777112409.443171	[OTA] Flash write complete
+1777112409.446533	[TIMING] flash_write_done_tick=93325
+1777112409.452228	[OTA]  Firmware received. Installing: secondary -> primary...
+1777112409.458285	[OTA] Installing update: secondary(0x20000) -> primary(0x0), 128 KB
+1777112409.461270	[TIMING] install_start_tick=93341
+1777112409.464396	[OTA] Reading secondary slot...
+1777112409.469778	[OTA] Read: 16 / 128 KB
+1777112409.475073	[OTA] Read: 32 / 128 KB
+1777112409.480499	[OTA] Read: 48 / 128 KB
+1777112409.485758	[OTA] Read: 64 / 128 KB
+1777112409.491265	[OTA] Read: 80 / 128 KB
+1777112409.496300	[OTA] Read: 96 / 128 KB
+1777112409.502193	[OTA] Read: 112 / 128 KB
+1777112409.506813	[OTA] Read complete
+1777112409.510024	[TIMING] sec_read_done_tick=93389
+1777112409.513643	[OTA] Erasing primary slot (32 sectors)...
+1777112410.250979	[OTA] Primary slot erased
+1777112410.253930	[TIMING] pri_erase_done_tick=94134
+1777112410.257069	[OTA] Writing to primary slot...
+1777112410.274217	[OTA] Write: 16 / 128 KB
+1777112410.291138	[OTA] Write: 32 / 128 KB
+1777112410.309015	[OTA] Write: 48 / 128 KB
+1777112410.325028	[OTA] Write: 64 / 128 KB
+1777112410.342613	[OTA] Write: 80 / 128 KB
+1777112410.359196	[OTA] Write: 96 / 128 KB
+1777112410.372259	[OTA] Write: 112 / 128 KB
+1777112410.380144	[OTA] Primary slot written
+1777112410.383383	[TIMING] pri_write_done_tick=94264
+1777112410.385138	[OTA] Verifying...
+1777112410.414474	[OTA] Verification OK
+1777112410.418063	[TIMING] pri_verify_done_tick=94298
+1777112410.420535	[OTA] Erasing secondary slot...
+1777112411.161751	[OTA] Secondary slot erased
+1777112411.164893	[TIMING] sec_erase_done_tick=95047
+1777112411.168023	[TIMING] install_complete_tick=95050
+1777112411.173306	[OTA] *** Update installed successfully! Rebooting... ***
+1777112411.434327	
+1777112411.438077	=============================================
+1777112411.442203	  Secure Supply Chain Boot - OTA Application
+1777112411.444690	  Firmware version: 1.0.0
+1777112411.448096	  NUCLEO-H7S3L8 | Dissertation Project
+1777112411.452253	=============================================
+1777112411.455422	State: Ethernet Initialization ...
+1777112411.459714	[CRYPTO] SHA-256 (HW) + ECDSA-P256 engine ready
+1777112413.460940	[ETH] Link UP 100M FD, Start=0 gState=64
+1777112413.503359	[XSPI] Flash ID: C2 81 39
+1777112413.507028	[XSPI] MX25UW25645G ready in SPI mode
+1777112413.511393	[OTA] Firmware update server listening on port 5000
+1777112413.514900	[OTA]  Server listening on port 5000
+1777112413.518124	[NET]  Looking for DHCP server...
+1777112422.502064	[NET]  DHCP assigned IP: 192.168.1.102

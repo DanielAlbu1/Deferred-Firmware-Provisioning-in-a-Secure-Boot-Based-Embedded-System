@@ -1,0 +1,67 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "ARM GCC Release",
+            "description": "Build ROT projects for NUCLEO-H7S3L8 with ARM GCC",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "ARM GCC Debug",
+            "description": "Build ROT projects with debug info",
+            "inherits": "default",
+            "binaryDir": "${sourceDir}/build-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "all",
+            "displayName": "Build All",
+            "configurePreset": "default"
+        },
+        {
+            "name": "all-debug",
+            "displayName": "Build All (Debug)",
+            "configurePreset": "debug"
+        },
+        {
+            "name": "iloader",
+            "displayName": "STiROT_iLoader only",
+            "configurePreset": "default",
+            "targets": ["STiROT_iLoader"]
+        },
+        {
+            "name": "boot",
+            "displayName": "OEMiROT_Boot only",
+            "configurePreset": "default",
+            "targets": ["OEMiROT_Boot"]
+        },
+        {
+            "name": "oemirot-appli",
+            "displayName": "OEMiROT_Appli only",
+            "configurePreset": "default",
+            "targets": ["OEMiROT_Appli"]
+        },
+        {
+            "name": "stirot-appli",
+            "displayName": "STiROT_Appli only",
+            "configurePreset": "default",
+            "targets": ["STiROT_Appli"]
+        }
+    ]
+}

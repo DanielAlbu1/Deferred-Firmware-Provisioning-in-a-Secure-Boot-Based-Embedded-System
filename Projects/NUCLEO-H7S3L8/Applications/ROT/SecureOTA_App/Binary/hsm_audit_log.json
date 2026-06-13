@@ -1,0 +1,37 @@
+[
+  {
+    "timestamp": "2026-03-29T10:17:25.727349+00:00",
+    "event": "INIT",
+    "details": "Keys loaded from C:\\DizertatieFW\\STM32CubeH7RS\\Projects\\NUCLEO-H7S3L8\\ROT_Provisioning\\OEMiROT\\Keys"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.727482+00:00",
+    "event": "KEY_INFO",
+    "details": "Signing key: ECDSA256P1"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.727581+00:00",
+    "event": "KEY_INFO",
+    "details": "Encryption key: ECDSA256P1Public"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.738307+00:00",
+    "event": "SIGN_START",
+    "details": "Input: SecureOTA_App.bin (105172 bytes, SHA256:b26674d7b1652a23...)"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.764744+00:00",
+    "event": "SIGN_COMPLETE",
+    "details": "Output: SecureOTA_App_signed.bin (131072 bytes, SHA256:6807163ec502fc7a...)"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.766240+00:00",
+    "event": "ENC_SIGN_START",
+    "details": "Input: SecureOTA_App.bin (105172 bytes, SHA256:b26674d7b1652a23...)"
+  },
+  {
+    "timestamp": "2026-03-29T10:17:25.784002+00:00",
+    "event": "ENC_SIGN_COMPLETE",
+    "details": "Output: SecureOTA_App_enc_sign.bin (131072 bytes, SHA256:5b29872a00dffba2...)"
+  }
+]

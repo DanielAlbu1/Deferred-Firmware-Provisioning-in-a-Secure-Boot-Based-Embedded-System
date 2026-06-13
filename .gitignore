@@ -1,0 +1,32 @@
+# Build outputs
+**/build/
+**/Debug/
+**/Release/
+
+# Generated binaries and maps
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.o
+*.d
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+
+# Sensitive keys and provisioning artifacts
+**/Keys/*.pem
+**/Binary/*.obk
+**/Binary/*.bin
+**/Binary/*.enc
+**/Binary/*.hex
+
+# OS files
+.DS_Store
+Thumbs.db
