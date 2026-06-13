@@ -15,10 +15,16 @@
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # IDE
 .vscode/
 .idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
 
 # Sensitive keys and provisioning artifacts
 **/Keys/*.pem
@@ -30,3 +36,6 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# GitHub CLI / auth leftovers
+.env

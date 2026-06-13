@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""GUI demo pentru provisioning securizat + OTA pe NUCLEO-H7S3L8.
+"""Secure provisioning + OTA demo GUI for NUCLEO-H7S3L8.
 
-Flux rapid:
-1) Programare OBKeys + SecureOTA app (SWD/HotPlug)
-2) Selectare firmware .bin + semnare cu cheia .pem
-3) Trimitere OTA prin TCP
+Flow:
+1) Program OBKeys + SecureOTA app through SWD (HotPlug)
+2) Select firmware .bin + signing key .pem
+3) Sign locally and send via TCP OTA
 """
 
 import tkinter as tk
@@ -65,9 +65,9 @@ class DemoApp:
 
         # Phase 1: Factory
         self.phase1_frame = self._create_phase(steps_frame,
-            "① FABRICĂ: Programare inițială (mediu untrusted)",
-            "Programează OBKeys (chei publice) + aplicația de provisioning în flash extern.\n"
-            "După execuție: apasă NRST pe placă și așteaptă IP-ul în serial monitor.",
+            "1) FACTORY: Initial provisioning (untrusted environment)",
+            "Programs OBKeys + provisioning app into external flash.\n"
+            "After completion, press NRST and wait for IP in serial monitor.",
             "#f38ba8", self._do_factory_flash)
 
         # Phase 2: Visual separator (no button)
@@ -75,22 +75,22 @@ class DemoApp:
         sep_frame.pack(fill='x', pady=3)
         sep_inner = tk.Frame(sep_frame, bg='#313244')
         sep_inner.pack(fill='x', padx=10, pady=8)
-        tk.Label(sep_inner, text="⟶  TRANSPORT: Placa ajunge la client fără firmware operațional",
+        tk.Label(sep_inner, text="TRANSPORT: Device reaches customer without operational app",
                  font=('Segoe UI', 10, 'italic'), fg='#fab387', bg='#313244').pack(anchor='w')
-        tk.Label(sep_inner, text="    Doar agentul de provisioning rulează. Așteaptă pe Ethernet un firmware semnat.",
+        tk.Label(sep_inner, text="Only provisioning agent is active, waiting for a signed OTA image.",
                  font=('Segoe UI', 9), fg='#bac2de', bg='#313244').pack(anchor='w')
 
         # Phase 3: OTA Deploy
         self.phase3_frame = self._create_phase(steps_frame,
-            "② DEPLOYMENT: Trimite firmware semnat via OTA (mediu trusted)",
-            "Selectează un binar (.bin), îl semnează cu cheia privată ECDSA-P256, trimite prin TCP.\n"
-            "Placa verifică semnătura (SHA-256 + ECDSA) → instalează → reboot.",
+            "2) DEPLOYMENT: Sign and send OTA image (trusted environment)",
+            "Select any firmware (.bin), sign with ECDSA-P256 private key, then send over TCP.\n"
+            "Device verifies signature (SHA-256 + ECDSA), installs image, and reboots.",
             "#a6e3a1", self._do_ota_deploy)
 
         # File picker for custom binary
         picker_frame = tk.Frame(steps_frame, bg='#1e1e2e')
         picker_frame.pack(fill='x', padx=15, pady=(0, 2))
-        tk.Label(picker_frame, text="Binar:", font=('Segoe UI', 9),
+        tk.Label(picker_frame, text="Firmware:", font=('Segoe UI', 9),
                  fg='#a6adc8', bg='#1e1e2e').pack(side='left')
         self.bin_entry = tk.Entry(picker_frame, width=60, font=('Consolas', 9),
                                   bg='#11111b', fg='#cdd6f4', insertbackground='#cdd6f4')
@@ -102,7 +102,7 @@ class DemoApp:
         # Key picker for signing key
         key_frame = tk.Frame(steps_frame, bg='#1e1e2e')
         key_frame.pack(fill='x', padx=15, pady=(0, 5))
-        tk.Label(key_frame, text="Cheie:", font=('Segoe UI', 9),
+        tk.Label(key_frame, text="Signing key:", font=('Segoe UI', 9),
                  fg='#a6adc8', bg='#1e1e2e').pack(side='left')
         self.key_entry = tk.Entry(key_frame, width=60, font=('Consolas', 9),
                                   bg='#11111b', fg='#f9e2af', insertbackground='#f9e2af')
@@ -150,13 +150,13 @@ class DemoApp:
         ttk.Button(bottom_frame, text="↺ Reset Board", command=self._do_reset,
                    width=14).pack(side='right', padx=5, pady=2)
 
-        self.status_var = tk.StringVar(value="Pregătit - conectează placa prin SWD și pornește pasul 1")
+        self.status_var = tk.StringVar(value="Ready - connect board via SWD and run step 1")
         tk.Label(bottom_frame, textvariable=self.status_var,
                  font=('Segoe UI', 9), fg='#a6adc8', bg='#313244',
                  anchor='w', padx=10).pack(fill='x', side='left')
 
     def _entry_dir_or_cwd(self, entry_value):
-        """Returnează folderul inițial pentru dialoguri (fallback = cwd)."""
+        """Return a valid initial directory for file dialogs."""
         base = os.path.dirname(entry_value)
         return base if base and os.path.isdir(base) else os.getcwd()
 
@@ -188,9 +188,9 @@ class DemoApp:
         self.root.after(0, lambda: self.status_var.set(msg))
 
     def _browse_binary(self):
-        """Selectează firmware-ul .bin care va fi semnat și trimis OTA."""
+        """Select firmware .bin that will be signed and sent OTA."""
         path = filedialog.askopenfilename(
-            title="Selectează firmware binar",
+            title="Select firmware binary",
             filetypes=[("Binary files", "*.bin"), ("All files", "*.*")],
             initialdir=self._entry_dir_or_cwd(self.bin_entry.get()))
         if path:
@@ -198,9 +198,9 @@ class DemoApp:
             self.bin_entry.insert(0, path)
 
     def _browse_key(self):
-        """Selectează cheia privată .pem folosită la semnare."""
+        """Select private PEM key used for signing."""
         path = filedialog.askopenfilename(
-            title="Selectează cheia privată de semnare",
+            title="Select signing private key",
             filetypes=[("PEM keys", "*.pem"), ("All files", "*.*")],
             initialdir=self._entry_dir_or_cwd(self.key_entry.get()))
         if path:
@@ -208,7 +208,7 @@ class DemoApp:
             self.key_entry.insert(0, path)
 
     def _sign_binary(self, input_bin):
-        """Semnează un fișier .bin cu imgtool și returnează fișierul semnat."""
+        """Sign a .bin image with imgtool and return signed path + size."""
         # Import imgtool from mcuboot
         mcuboot_scripts = r'C:\DizertatieFW\STM32CubeH7RS\Middlewares\Third_Party\mcuboot\scripts'
         if mcuboot_scripts not in sys.path:
@@ -219,7 +219,7 @@ class DemoApp:
 
         key_path = self.key_entry.get().strip()
         if not os.path.isfile(key_path):
-            raise FileNotFoundError(f"Cheia nu există: {key_path}")
+            raise FileNotFoundError(f"Signing key not found: {key_path}")
         key = load_key(key_path)
 
         # Output: same name with _signed suffix
@@ -254,30 +254,30 @@ class DemoApp:
         return output_bin, os.path.getsize(output_bin)
 
     def _set_ip_from_entry(self):
-        """Preia IP-ul introdus manual."""
+        """Set board IP from manual input field."""
         self.board_ip = self.ip_entry.get().strip()
-        self._log_host(f"IP setat manual: {self.board_ip}")
+        self._log_host(f"IP set manually: {self.board_ip}")
 
     def _update_ip(self, ip):
-        """Actualizează IP-ul detectat pe UART."""
+        """Update board IP from UART auto-detection."""
         self.board_ip = ip
         self.ip_entry.delete(0, 'end')
         self.ip_entry.insert(0, ip)
 
     # ======== RESET ========
     def _do_reset(self):
-        """Refă pașii din fabricație pentru un demo repetabil."""
+        """Replay step 1 provisioning for repeatable demos."""
         threading.Thread(target=self._reset_worker, daemon=True).start()
 
     def _reset_worker(self):
         self._stop_serial()
         self.board_ip = None
         self._log_host("")
-        self._log_host("[RESET] Reprovisionare OBKeys + flash SecureOTA_App...")
+        self._log_host("[RESET] Re-provisioning OBKeys + flashing SecureOTA_App...")
         self._provision_obkeys()
         self._flash_secureota()
-        self._log_host("[RESET] Gata. Apasă NRST pe placă și așteaptă DHCP...")
-        self._set_status("Reset complet - apasă NRST și așteaptă IP")
+        self._log_host("[RESET] Done. Press NRST on the board and wait for DHCP...")
+        self._set_status("Reset done - press NRST and wait for IP")
         self._start_serial()
 
     # ======== PHASE 1: Factory Flash ========
@@ -285,7 +285,7 @@ class DemoApp:
         threading.Thread(target=self._factory_flash_worker, daemon=True).start()
 
     def _provision_obkeys(self):
-        """Programează OBKeys necesare pentru OEMiROT (ap=1 HotPlug)."""
+        """Program OEMiROT OBKeys using AP1 HotPlug mode."""
         obk_files = ['OEMiROT_AHK_OPEN.obk', 'OEMiROT_Config.obk', 'OEMiROT_Data_OPEN.obk']
         for obk in obk_files:
             path = os.path.join(OBK_DIR, obk)
@@ -301,7 +301,7 @@ class DemoApp:
                 self._log_host(f"  ✗ {obk} FAILED: {result.stdout[-100:]}")
 
     def _flash_secureota(self):
-        """Scrie SecureOTA_App în external flash, păstrând OBKeys."""
+        """Flash SecureOTA app to external flash while preserving OBKeys."""
         cmd = [
             PROGRAMMER_CLI,
             '-c', 'port=SWD', 'mode=HotPlug',
@@ -323,7 +323,7 @@ class DemoApp:
         self._stop_serial()
         self.board_ip = None
 
-        self._set_status("Pas 1: Provisionare OBKeys + flash firmware prin SWD...")
+        self._set_status("Step 1: Provision OBKeys + flash firmware via SWD...")
         self._log_host("=" * 60)
         self._log_host("PHASE 1: FACTORY PROVISIONING")
         self._log_host("=" * 60)
@@ -331,7 +331,7 @@ class DemoApp:
         # Check that signed image exists
         if not os.path.isfile(SECUREOTA_SIGNED):
             self._log_host(f"ERROR: {SECUREOTA_SIGNED} not found!")
-            self._set_status("Eroare: imaginea de provisioning nu a fost găsită")
+            self._set_status("Error: provisioning image not found")
             return
 
         self._log_host(f"Image: SecureOTA_App_signed.bin ({os.path.getsize(SECUREOTA_SIGNED)} bytes)")
@@ -351,7 +351,7 @@ class DemoApp:
         self._log_host("  Board needs power cycle to activate OBKeys.")
         self._log_host("  >> Press NRST button or unplug/replug USB <<")
         self._log_host("")
-        self._set_status("Pas 1 gata - apasă NRST și urmărește IP-ul în serial monitor")
+        self._set_status("Step 1 done - press NRST and watch IP in serial monitor")
 
         # Start serial monitor to capture boot messages
         self._start_serial()
@@ -361,7 +361,7 @@ class DemoApp:
         threading.Thread(target=self._ota_deploy_worker, daemon=True).start()
 
     def _ota_deploy_worker(self):
-        self._set_status("② Deployment: Semnare + trimitere firmware...")
+        self._set_status("Step 2: Sign + send OTA firmware...")
         self._log_host("")
         self._log_host("=" * 60)
         self._log_host("② DEPLOYMENT: SECURE OTA")
@@ -370,34 +370,34 @@ class DemoApp:
         # Get selected binary
         input_bin = self.bin_entry.get().strip()
         if not input_bin or not os.path.isfile(input_bin):
-            self._log_host(f"ERROR: Fișierul nu există: {input_bin}")
-            self._set_status("Eroare: Selectează un fișier .bin valid")
+            self._log_host(f"ERROR: File not found: {input_bin}")
+            self._set_status("Error: select a valid .bin file")
             return
 
         bin_name = os.path.basename(input_bin)
-        self._log_host(f"  Binar selectat: {bin_name} ({os.path.getsize(input_bin)} bytes)")
+        self._log_host(f"  Selected firmware: {bin_name} ({os.path.getsize(input_bin)} bytes)")
 
         # Step 1: Sign the binary
         self._log_host("")
-        self._log_host("Step 1: Semnare firmware cu cheia privată ECDSA-P256...")
+        self._log_host("Step 2.1: Signing firmware using ECDSA-P256 private key...")
         try:
             signed_path, signed_size = self._sign_binary(input_bin)
             signed_name = os.path.basename(signed_path)
-            self._log_host(f"  ✓ Semnat: {signed_name} ({signed_size} bytes, MCUboot header + ECDSA sig)")
+            self._log_host(f"  ✓ Signed: {signed_name} ({signed_size} bytes, MCUboot header + ECDSA sig)")
         except Exception as e:
-            self._log_host(f"ERROR: Semnarea a eșuat: {e}")
-            self._set_status("Eroare la semnare")
+            self._log_host(f"ERROR: Signing failed: {e}")
+            self._set_status("Error during signing")
             return
 
         # Step 2: Send over TCP
         self._log_host("")
         ip = self.ip_entry.get().strip()
         if not ip:
-            self._log_host("ERROR: Nu am IP! Introdu IP-ul plăcii sau apasă NRST pentru auto-detect.")
-            self._set_status("Eroare: Introdu IP-ul plăcii")
+            self._log_host("ERROR: Missing board IP. Enter IP or press NRST for auto-detect.")
+            self._set_status("Error: board IP is required")
             return
         self.board_ip = ip
-        self._log_host(f"Step 2: Trimitere {signed_name} → {ip}:{OTA_PORT} via TCP...")
+        self._log_host(f"Step 2.2: Sending {signed_name} -> {ip}:{OTA_PORT} via TCP...")
 
         try:
             with open(signed_path, 'rb') as f:
@@ -406,7 +406,7 @@ class DemoApp:
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sock.settimeout(30)
             sock.connect((ip, OTA_PORT))
-            self._log_host(f"  Conectat la placă. Trimit {len(fw_data)} bytes...")
+            self._log_host(f"  Connected to board. Sending {len(fw_data)} bytes...")
 
             # Send size header (4 bytes LE)
             sock.sendall(struct.pack('<I', len(fw_data)))
@@ -416,37 +416,37 @@ class DemoApp:
             t_start = time.time()
             sock.sendall(fw_data)
             t_send = time.time() - t_start
-            self._log_host(f"  Trimis în {t_send:.2f}s ({len(fw_data)/t_send/1024:.0f} KB/s)")
+            self._log_host(f"  Sent in {t_send:.2f}s ({len(fw_data)/t_send/1024:.0f} KB/s)")
 
             # Wait for response
             sock.settimeout(120)
             response = sock.recv(256).decode('ascii', errors='replace').strip()
-            self._log_host(f"  Răspuns placă: {response}")
+            self._log_host(f"  Board response: {response}")
             sock.close()
 
             if response.startswith('OK'):
                 self._log_host("")
-                self._log_host("✓ Firmware acceptat! Placa instalează și rebootează...")
-                self._log_host("  (Urmărește serial monitor pentru confirmare)")
+                self._log_host("✓ Firmware accepted. Device is installing and rebooting...")
+                self._log_host("  (Watch serial monitor for confirmation)")
             else:
-                self._log_host(f"✗ Firmware RESPINS: {response}")
-                self._set_status("② Firmware respins de placă")
+                self._log_host(f"✗ Firmware rejected: {response}")
+                self._set_status("Step 2 failed: firmware rejected")
                 return
 
         except Exception as e:
             self._log_host(f"ERROR: {e}")
-            self._set_status(f"Eroare: {e}")
+            self._set_status(f"Error: {e}")
             return
 
         # Wait for reboot and new firmware messages
         time.sleep(8)
         self._log_host("")
         self._log_host("=" * 60)
-        self._log_host("✓ DEMO COMPLET!")
-        self._log_host(f"  Firmware-ul {bin_name} rulează pe placă.")
-        self._log_host("  Lanț de încredere: Semnat → Verificat → Instalat → Boot")
+        self._log_host("✓ DEMO COMPLETE")
+        self._log_host(f"  Firmware {bin_name} is now running on the board.")
+        self._log_host("  Trust chain: Signed -> Verified -> Installed -> Boot")
         self._log_host("=" * 60)
-        self._set_status(f"Demo complet — {bin_name} rulează pe placă!")
+        self._set_status(f"Demo complete - {bin_name} is running")
 
     # ======== Serial Monitor ========
     def _start_serial(self):
@@ -481,7 +481,7 @@ class DemoApp:
                         ip = m.group(1)
                         self.root.after(0, lambda ip=ip: self._update_ip(ip))
                         self.root.after(0, lambda: self._set_status(
-                            f"Placa este online la {self.board_ip} - gata pentru pasul 2"))
+                            f"Board online at {self.board_ip} - ready for step 2"))
         except serial.SerialException as e:
             self.root.after(0, lambda: self._log(f"[SERIAL] Error: {e}"))
         finally:
