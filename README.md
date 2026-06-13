@@ -56,3 +56,13 @@ python Projects/NUCLEO-H7S3L8/Applications/ROT/SecureOTA_App/Scripts/demo_gui.py
 ## Audience
 
 This codebase is curated for technical review, architecture walkthroughs, and demo reproducibility.
+
+## Additional Documents
+
+- Licensing: `LICENSE.md`
+- Attribution: `NOTICE.md`
+- Contribution guide: `CONTRIBUTING.md`
+- Changelog: `CHANGELOG.md`
+- Architecture: `docs/ARCHITECTURE.md`
+- Demo runbook: `docs/DEMO_RUNBOOK.md`
+- GitHub publish pack: `docs/GITHUB_PUBLISH.md`
